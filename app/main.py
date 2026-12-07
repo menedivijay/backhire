@@ -3,7 +3,6 @@ from typing import Optional
 import jwt
 from fastapi import FastAPI, Query, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 
 from app import models  # noqa: F401  (registers models with Base)
@@ -83,9 +82,6 @@ app.include_router(jobs.router)
 app.include_router(applications.router)
 app.include_router(talent.router)
 app.include_router(uploads.router)
-
-# Serve uploaded resumes, e.g. /uploads/resumes/12-ab34.pdf
-app.mount("/uploads", StaticFiles(directory=str(uploads.UPLOAD_ROOT)), name="uploads")
 
 
 # Real-time channel. Pass ?token=<login token> to get private updates too.

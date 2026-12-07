@@ -1,0 +1,24 @@
+# Render Blueprint: free web service for the Hire backend, using a Neon database.
+# On render.com: New -> Blueprint -> pick this repo. Render asks for DATABASE_URL
+# (paste the Neon connection string) and generates JWT_SECRET for you.
+services:
+  - type: web
+    name: backhire
+    runtime: docker
+    plan: free
+    branch: main
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: AUTH_RATE_LIMIT
+        value: "20"
+      # Small connection pool: Neon's free plan allows a limited number of connections
+      - key: DB_POOL_SIZE
+        value: "5"
+      - key: DB_MAX_OVERFLOW
+        value: "5"

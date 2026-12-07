@@ -24,4 +24,5 @@ HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
 
 # One process keeps live (WebSocket) updates simple and correct on a single server.
 # --proxy-headers: trust Caddy's X-Forwarded-For so rate limits see the real phone IP.
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*"]
+# PORT is set by hosts such as Render; defaults to 8000 (docker-compose / Caddy).
+CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips '*'"]

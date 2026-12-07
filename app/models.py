@@ -4,6 +4,7 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     Integer,
+    LargeBinary,
     String,
     Text,
     UniqueConstraint,
@@ -119,3 +120,15 @@ class TalentPost(Base):
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
     student = relationship("User")
+
+
+class ResumeFile(Base):
+    """Uploaded resume stored in the database, so it survives server restarts
+    on hosts without a permanent disk (e.g. Render's free plan)."""
+
+    __tablename__ = "resume_files"
+
+    name = Column(String(120), primary_key=True)  # e.g. 12-ab34....pdf
+    content = Column(LargeBinary, nullable=False)
+    content_type = Column(String(100), nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())

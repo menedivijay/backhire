@@ -33,7 +33,8 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql+psycopg://hire:${POSTGRES_PASSWORD}@db:5432/hire
+      # Set DATABASE_URL in .env to use a hosted database such as Neon instead
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://hire:${POSTGRES_PASSWORD}@db:5432/hire}
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
       CORS_ORIGINS: ${CORS_ORIGINS:-*}
       AUTH_RATE_LIMIT: ${AUTH_RATE_LIMIT:-20}
