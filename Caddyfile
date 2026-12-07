@@ -1,0 +1,18 @@
+# Caddy gets a free HTTPS certificate (Let's Encrypt) for $DOMAIN automatically
+# and forwards everything, including WebSocket live updates, to the API.
+{$DOMAIN} {
+	encode gzip
+
+	# Resumes are up to 5 MB; allow a little extra for the form wrapper
+	request_body {
+		max_size 6MB
+	}
+
+	reverse_proxy api:8000
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+}
