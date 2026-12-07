@@ -10,6 +10,13 @@ DATABASE_URL = os.getenv("DATABASE_URL")
 if not DATABASE_URL:
     raise ValueError("DATABASE_URL is missing from .env")
 
+# Hosted Postgres (e.g. Neon) gives URLs like postgresql://... or postgres://...
+# SQLAlchemy needs the driver name, so use psycopg (v3) from requirements.txt.
+for prefix in ("postgres://", "postgresql://"):
+    if DATABASE_URL.startswith(prefix):
+        DATABASE_URL = "postgresql+psycopg://" + DATABASE_URL[len(prefix):]
+        break
+
 # Secret used to sign login tokens. Keep it private; changing it logs everyone out.
 JWT_SECRET = os.getenv("JWT_SECRET")
 
